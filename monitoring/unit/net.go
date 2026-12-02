@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/monitoring/netstatic"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
-	"github.com/nuomiiiii/lite-agent/utils"
+	"github.com/raymao96/komari-agent/monitoring/netstatic"
+	"github.com/raymao96/komari-agent/runtimeconfig"
+	"github.com/raymao96/komari-agent/utils"
 	"github.com/shirou/gopsutil/v4/net"
 )
 

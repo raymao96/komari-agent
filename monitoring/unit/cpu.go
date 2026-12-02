@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"strings"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
 	"github.com/shirou/gopsutil/v4/cpu"
 )
 

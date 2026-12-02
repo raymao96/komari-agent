@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/monitoring/netstatic"
-	monitoring "github.com/nuomiiiii/lite-agent/monitoring/unit"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
-	"github.com/nuomiiiii/lite-agent/utils"
+	"github.com/raymao96/komari-agent/monitoring/netstatic"
+	monitoring "github.com/raymao96/komari-agent/monitoring/unit"
+	v2 "github.com/raymao96/komari-agent/protocol/v2"
+	"github.com/raymao96/komari-agent/runtimeconfig"
+	"github.com/raymao96/komari-agent/utils"
 )
 
 type runtimeConfigEnvelope struct {

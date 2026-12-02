@@ -16,20 +16,20 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/dnsresolver"
-	"github.com/nuomiiiii/lite-agent/monitoring/netstatic"
-	monitoring "github.com/nuomiiiii/lite-agent/monitoring/unit"
-	"github.com/nuomiiiii/lite-agent/relocate"
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
-	"github.com/nuomiiiii/lite-agent/server"
-	"github.com/nuomiiiii/lite-agent/tasklog"
-	"github.com/nuomiiiii/lite-agent/update"
-	"github.com/nuomiiiii/lite-agent/utils"
+	"github.com/raymao96/komari-agent/dnsresolver"
+	"github.com/raymao96/komari-agent/monitoring/netstatic"
+	monitoring "github.com/raymao96/komari-agent/monitoring/unit"
+	"github.com/raymao96/komari-agent/relocate"
+	"github.com/raymao96/komari-agent/remotecontrol"
+	"github.com/raymao96/komari-agent/runtimeconfig"
+	"github.com/raymao96/komari-agent/server"
+	"github.com/raymao96/komari-agent/tasklog"
+	"github.com/raymao96/komari-agent/update"
+	"github.com/raymao96/komari-agent/utils"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
 )
 
 var flags = pkg_flags.GlobalConfig

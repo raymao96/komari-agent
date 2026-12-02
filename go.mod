@@ -1,4 +1,4 @@
-module github.com/nuomiiiii/lite-agent
+module github.com/raymao96/komari-agent
 
 go 1.26.10
 

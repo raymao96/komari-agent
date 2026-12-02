@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/nuomiiiii/lite-agent/relocate"
+	"github.com/raymao96/komari-agent/relocate"
 )
 
 const autoDiscoveryRetiredMessage = "auto-discovery registration is no longer available; open the original node in Lite and copy a normal -e -t install command"

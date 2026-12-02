@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/tasklog"
-	"github.com/nuomiiiii/lite-agent/ws"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
+	v2 "github.com/raymao96/komari-agent/protocol/v2"
+	"github.com/raymao96/komari-agent/tasklog"
+	"github.com/raymao96/komari-agent/ws"
 	ping "github.com/prometheus-community/pro-bing"
 )
 

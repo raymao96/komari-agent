@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/terminal"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
+	v2 "github.com/raymao96/komari-agent/protocol/v2"
+	"github.com/raymao96/komari-agent/terminal"
 )
 
 const mcpOutputLimit = 16 << 20

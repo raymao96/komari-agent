@@ -778,6 +778,11 @@ func pathHasSymlink(path string) (bool, error) {
 		return false, err
 	}
 	for {
+		if runtime.GOOS == "darwin" && (current == "/var" || current == "/tmp" || current == "/etc") {
+			parent := filepath.Dir(current)
+			current = parent
+			continue
+		}
 		info, err := os.Lstat(current)
 		if err != nil {
 			if !errors.Is(err, os.ErrNotExist) {

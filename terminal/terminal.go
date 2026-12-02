@@ -3,7 +3,7 @@ package terminal
 import (
 	"time"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
 )
 
 // Terminal 接口定义平台特定的终端操作

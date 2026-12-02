@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/nuomiiiii/lite-agent/cmd"
+	"github.com/raymao96/komari-agent/cmd"
 )
 
 func main() {

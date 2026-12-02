@@ -15,9 +15,9 @@ import (
 	"time"
 
 	"github.com/blang/semver"
-	"github.com/nuomiiiii/lite-agent/cmd/flags"
-	"github.com/nuomiiiii/lite-agent/dnsresolver"
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
+	"github.com/raymao96/komari-agent/cmd/flags"
+	"github.com/raymao96/komari-agent/dnsresolver"
+	"github.com/raymao96/komari-agent/remotecontrol"
 	"github.com/rhysd/go-github-selfupdate/selfupdate"
 )
 

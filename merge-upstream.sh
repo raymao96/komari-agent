@@ -13,7 +13,13 @@ if [ -f "update/update.go" ]; then
     sed -i '' '/Repo/s|[Nn]uomiiiii/[Ll]ite-agent|raymao96/komari-agent|g' update/update.go
 fi
 
-# 2. 替換 update/update_test.go 或其他測試檔案內的預期倉庫名稱
+# 2. 替換 go.mod 與所有 .go / *_test.go 檔案內的 Go module 路徑（不分大小寫）
+if [ -f "go.mod" ]; then
+    perl -i -pe 's|github\.com/nuomiiiii/lite-agent|github.com/raymao96/komari-agent|gi' go.mod
+fi
+find . -name "*.go" -type f -exec perl -i -pe 's|github\.com/nuomiiiii/lite-agent|github.com/raymao96/komari-agent|gi' {} +
+
+# 3. 替換 update/update_test.go 或其他測試檔案內的預期倉庫名稱
 find . -name "*_test.go" -type f -exec sed -i '' 's|[Nn]uomiiiii/[Ll]ite-agent|raymao96/komari-agent|g' {} +
 
 # 3. 替換 .github/workflows 內的組織與倉庫名稱

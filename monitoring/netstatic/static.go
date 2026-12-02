@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/utils"
+	"github.com/raymao96/komari-agent/utils"
 	gnet "github.com/shirou/gopsutil/v4/net"
 )
 

@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	monitoring "github.com/nuomiiiii/lite-agent/monitoring/unit"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/update"
+	monitoring "github.com/raymao96/komari-agent/monitoring/unit"
+	v2 "github.com/raymao96/komari-agent/protocol/v2"
+	"github.com/raymao96/komari-agent/update"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
 )
 
 const addressWatchEvery = 30 * time.Second

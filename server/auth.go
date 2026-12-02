@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/nuomiiiii/lite-agent/requestheaders"
+	"github.com/raymao96/komari-agent/requestheaders"
 )
 
 func agentAuthorizationHeader(token string) http.Header {

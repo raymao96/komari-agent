@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/raymao96/komari-agent/cmd/flags"
 )
 
 var flags = pkg_flags.GlobalConfig

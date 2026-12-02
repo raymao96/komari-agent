@@ -3,7 +3,7 @@ package cmd
 import (
 	"log"
 
-	monitoring "github.com/nuomiiiii/lite-agent/monitoring/unit"
+	monitoring "github.com/raymao96/komari-agent/monitoring/unit"
 	"github.com/spf13/cobra"
 )
 
