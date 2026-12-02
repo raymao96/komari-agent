@@ -2,6 +2,7 @@ package v2
 
 import (
 	"encoding/json"
+	"math"
 	"strings"
 	"time"
 )
@@ -74,11 +75,11 @@ type ConfigParams struct {
 	MonthRotateTime     *string  `json:"month_rotate_time,omitempty"`
 	MonthRotateTimezone *string  `json:"month_rotate_timezone,omitempty"`
 	Interval            *float64 `json:"interval,omitempty"`
-	IncludeNics        *string  `json:"include_nics,omitempty"`
-	ExcludeNics        *string  `json:"exclude_nics,omitempty"`
-	IncludeMountpoints *string  `json:"include_mountpoints,omitempty"`
-	MemoryIncludeCache *bool    `json:"memory_include_cache,omitempty"`
-	EnableGPU          *bool    `json:"enable_gpu,omitempty"`
+	IncludeNics         *string  `json:"include_nics,omitempty"`
+	ExcludeNics         *string  `json:"exclude_nics,omitempty"`
+	IncludeMountpoints  *string  `json:"include_mountpoints,omitempty"`
+	MemoryIncludeCache  *bool    `json:"memory_include_cache,omitempty"`
+	EnableGPU           *bool    `json:"enable_gpu,omitempty"`
 }
 
 type ConfigResultParams struct {
@@ -185,14 +186,25 @@ type reportParams struct {
 	AckEventIDs []string        `json:"ack_event_ids,omitempty"`
 }
 
-func BuildPingResultPayload(taskID uint, pingType string, value int, finishedAt time.Time) interface{} {
+// pingResultWireValues 把探测值拆成旧版能写入的整数毫秒，以及新版使用的小数毫秒。
+// 失败、NaN、Inf 两边都记为 -1。
+func pingResultWireValues(value float64) (int64, float64) {
+	if value < 0 || math.IsNaN(value) || math.IsInf(value, 0) {
+		return -1, -1
+	}
+	return int64(math.Round(value)), value
+}
+
+func BuildPingResultPayload(taskID uint, pingType string, value float64, finishedAt time.Time) interface{} {
+	whole, precise := pingResultWireValues(value)
 	return Request{
 		JSONRPC: Version,
 		Method:  MethodAgentPingResult,
 		Params: map[string]interface{}{
 			"task_id":     taskID,
 			"ping_type":   pingType,
-			"value":       value,
+			"value":       whole,
+			"value_ms":    precise,
 			"finished_at": finishedAt.Format(time.RFC3339Nano),
 		},
 	}

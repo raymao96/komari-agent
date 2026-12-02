@@ -2,7 +2,7 @@
 
 Lite 的跨平台节点监控 Agent。本仓库版本在基础监控之外，支持安全远程终端、文件管理、远程命令、Cloudflare Access、在线配置下发与配置结果回执。
 
-当前稳定版本：`2.3.3.6`
+当前稳定版本：`2.4.0.0`
 
 使用 MCP 代理功能，Lite需升级至 2.3.3 或更高版本。
 
@@ -53,13 +53,13 @@ Docker 请用原来的 `-e` `-t` 重建 Lite-agent 容器，不要在容器里�
 ### Docker
 
 ```bash
-docker pull ghcr.io/nuomiiiii/Lite-agent:latest
+docker pull ghcr.io/nuomiiiii/lite-agent:latest
 ```
 
 也可以拉取固定版本：
 
 ```bash
-docker pull ghcr.io/nuomiiiii/Lite-agent:2.3.3.6
+docker pull ghcr.io/nuomiiiii/lite-agent:2.4.0.0
 ```
 
 容器的启动参数、宿主机目录挂载和节点 Token 请以 Lite 后台生成的部署命令为准。Docker 部署不会在容器内替换 Agent 二进制；升级时需拉取新镜像并重建容器。
@@ -244,5 +244,14 @@ Client ID 与 Client Secret 必须成对配置，可以选择命令行参数、�
 | `2.3.3.4` | 流量重置改为按时区、日期、时分秒计算。已有节点升级后，原来只填了重置日的，会按北京时间当天 00:00:00 继续重置。 |
 | `2.3.3.5` | 优化流量统计跨过重置时刻统计逻辑，会按重置前后分开记录，重置前的流量不会算进新周期。 |
 | `2.3.3.6` | 修复Linux/Windows客户端在远程终端时，部分情况下命令无法tab补全的bug |
+| `2.3.3.7` | Windows 开启远程控制后不再弹出桌面提示；修复 Windows 安装脚本误报服务未运行和误提 komari-agent |
+| `2.3.6.0` | 远程文件上传和下载更快；管理后台一起更新后走二进制并并行上传，只升级 Agent 时原方式仍可用 |
+| `2.3.6.1` | btrfs 容器（如 LXC/LXD）设置了磁盘配额时，面板上的磁盘总量和已用量改为容器自己的配额，不再显示整个存储池。没有设置配额、不是 btrfs，或配额读不到时，磁盘显示与以前相同。感谢 IShinji 的 [PR #2](https://github.com/nuomiiiii/Lite-agent/pull/2)。 |
+| `2.3.6.2` | ICMP、TCP、HTTP 探测延迟保留毫秒小数。Lite 2.3.7 同版本第二次更新开始用 value_ms 保存到 0.01 ms；旧 Lite 使用兼容整数 value，探测结果仍可正常接收。极小延迟按保存精度可能显示为 0.00 ms。失败时仍记为失败。 |
+| `2.3.6.3` | LXC/LXD 容器的运行时间改为容器自己的开机时长，不再显示宿主机的开机时长。读不到容器自己的时长时，仍按原来的方式显示。感谢 IShinji 的 [PR #3](https://github.com/nuomiiiii/Lite-agent/pull/3)。 |
+| `2.3.6.4` | HTTP 探测改为带上常见浏览器请求头。原先部分站点会拒绝默认请求并返回 403，延迟被记成失败。未返回成功状态时，探测结果仍记为失败。 |
+| `2.3.10.0` | 修复 CVE-2026-111943。当前 Agent 不受该问题影响，此次一并跟进。 |
+| `2.3.10.1` | 修复远程终端执行输出很多、耗时较长的命令后，过几分钟无法输入的 bug。请配套 Lite 2.3.10 同版本第一次更新。 |
+| `2.4.0.0` | 修复大于 512MiB 的机器仍被加上过紧内存上限、空载被 GC 打高的 bug。ping / 路由探测在连接闪断后仍会把结果传回面板。纯 IPv4 机器不再反复探测 IPv6 公网地址。 |
 
 完整发布记录和升级说明请查看 [GitHub Releases](https://github.com/nuomiiiii/Lite-agent/releases)。

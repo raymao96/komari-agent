@@ -22,7 +22,7 @@ import (
 )
 
 var (
-	CurrentVersion string = "2.3.3.6"
+	CurrentVersion string = "2.4.0.0"
 	Repo           string = "raymao96/komari-agent"
 )
 

@@ -46,8 +46,11 @@ Starting with `2.2.0.3`, release binaries embed `update.Repo=nuomiiiii/Lite-agen
 and look for `Lite-agent-${GOOS}-${GOARCH}` on that repository. This repository
 still publishes `komari-agent-*` assets so `2.2.0.2` can download `2.2.0.3`.
 
-Prefer `go-version-file: go.mod` for release-producing workflows so Actions uses
-the Go version declared by the project.
+Build, snapshot, stable release, and Docker publishing all install Go `1.26.10`
+explicitly. Do not use `go-version-file: go.mod`, do not set `check-latest: true`,
+and do not let Actions pick a newer or older toolchain. After setup, confirm
+`go env GOVERSION` is `go1.26.10` and set `GOTOOLCHAIN=local`. Keep `go.mod`
+on `go 1.26.10` with `toolchain go1.26.10`.
 
 ## `build.yml`
 
